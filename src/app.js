@@ -1,5 +1,5 @@
 import express from 'express';
-import {add, divide} from './math.js';
+import {add, multiply, divide} from './math.js';
 
 export function createApp() {
         const app = express();
@@ -19,6 +19,14 @@ export function createApp() {
                         return res.status(400).json({error: 'a and b must be numbers'});
                 }
                 res.json({ result: add(a, b) });
+        });
+
+        app.get('multiply', (req, res) => {
+                const {a, b} = req.query;
+                if(Number.isNaN(a) || Number.isNaN(b)) {
+                        return res.status(400).json({error: 'a and b must be numbers'});
+                }
+                res.json({result: multiply(a, b)});
         });
 
         app.get('/divide', (req, res) => {
